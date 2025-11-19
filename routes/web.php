@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\AdminProfileController;
 use App\Http\Controllers\Admin\BrandsController;
 use App\Http\Controllers\Admin\VariationsController;
 use App\Http\Controllers\Admin\DeviceConditionsController;
+use App\Http\Controllers\SellController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -16,12 +17,27 @@ use App\Http\Controllers\Admin\DeviceConditionsController;
 
 // Public Routes
 Route::get('/', function() {
-    return redirect()->route('login');
-});
+    return view('home.index');
+})->name('home');
 
 Route::get('/about', function() {
     return view('welcome');
 })->name('about');
+
+// Sell Routes
+Route::prefix('sell')->name('sell.')->group(function () {
+    Route::get('/', [SellController::class, 'index'])->name('index');
+    Route::get('/{category}', [SellController::class, 'category'])->name('category');
+    
+    // AJAX for variations (Step 2) - Must come before brand slug route
+    Route::get('/api/models/{modelId}/variations', [SellController::class, 'getModelVariations'])->name('model.variations');
+    
+    // Brand Model Selection (Step 1)
+    Route::get('/{brandSlug}', [SellController::class, 'brandStep'])->name('brand.step');
+    
+    // Model Variation Selection (Step 2) - URL changes without refresh
+    Route::get('/{brandSlug}/{modelSlug}', [SellController::class, 'brandStep'])->name('model.step');
+});
 
 //ADMIN ROUTES
 Route::get('/admin/login', [AdminController::class, 'home'])->name('admin/login');

@@ -34,26 +34,7 @@
               </a>
             </li>
 
-            
-            <li class="menu-item  {{ request()->is('admin/salary-slips') || request()->is('admin/salary-slips/*') ?'active open':'' }}">
-              <a href="javascript:void(0);" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-file"></i>
-                <div class="text-truncate" data-i18n="Dashboards">Salary Slips</div>
-                <span class="badge rounded-pill bg-danger ms-auto"></span>
-              </a>
-              <ul class="menu-sub">
-                <li class="menu-item  {{ request()->is('admin/salary-slips')?'active':'' }}">
-                  <a href="#" class="menu-link">
-                    <div class="text-truncate" data-i18n="Analytics">All Salary Slips</div>
-                  </a>
-                </li>
-                <li class="menu-item">
-                  <a href="#" class="menu-link">
-                    <div class="text-truncate" data-i18n="CRM">Manage Files</div>
-                  </a>
-                </li>
-              </ul>
-            </li>
+         <!--  -->
 
             <li class="menu-item  {{ request()->is('admin/brands*') ?'active open':'' }}">
               <a href="javascript:void(0);" class="menu-link menu-toggle">
