@@ -32,6 +32,18 @@ Route::prefix('sell')->name('sell.')->group(function () {
     // AJAX for variations (Step 2) - Must come before brand slug route
     Route::get('/api/models/{modelId}/variations', [SellController::class, 'getModelVariations'])->name('model.variations');
     
+    // AJAX for device conditions (Step 3)
+    Route::post('/api/models/{modelId}/conditions', [SellController::class, 'getDeviceConditions'])->name('model.conditions');
+    
+    // AJAX to save sell request
+    Route::post('/api/save-request', [SellController::class, 'saveRequest'])->name('save.request');
+    
+    // Order details page (using unique_id)
+    Route::get('/order/{uniqueId}', [SellController::class, 'orderDetails'])->name('order.details');
+    
+    // Update user details
+    Route::post('/api/order/{uniqueId}/update-details', [SellController::class, 'updateUserDetails'])->name('update.details');
+    
     // Brand Model Selection (Step 1)
     Route::get('/{brandSlug}', [SellController::class, 'brandStep'])->name('brand.step');
     
@@ -81,6 +93,15 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('device-conditions', DeviceConditionsController::class);
         Route::get('device-conditions-data', [DeviceConditionsController::class, 'getDeviceConditions'])->name('device-conditions.getDeviceConditions');
         Route::get('device-conditions/category/{categoryId}', [DeviceConditionsController::class, 'index'])->name('device-conditions.category');
+    });
+
+    // Sell Orders Routes
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('sell-orders', [\App\Http\Controllers\Admin\SellOrdersController::class, 'index'])->name('sell-orders.index');
+        Route::get('sell-orders/pending', [\App\Http\Controllers\Admin\SellOrdersController::class, 'pending'])->name('sell-orders.pending');
+        Route::get('sell-orders/in-process', [\App\Http\Controllers\Admin\SellOrdersController::class, 'inProcess'])->name('sell-orders.in-process');
+        Route::get('sell-orders-data', [\App\Http\Controllers\Admin\SellOrdersController::class, 'getOrders'])->name('sell-orders.getOrders');
+        Route::get('sell-orders/{uniqueId}', [\App\Http\Controllers\Admin\SellOrdersController::class, 'show'])->name('sell-orders.show');
     });
 });
 

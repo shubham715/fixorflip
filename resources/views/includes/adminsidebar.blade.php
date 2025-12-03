@@ -113,6 +113,31 @@
                 @endforeach
               </ul>
             </li>
+            <!-- Sell Orders Menu -->
+            <li class="menu-item {{ request()->is('admin/sell-orders*') ? 'active open' : '' }}">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-cart"></i>
+                <div class="text-truncate" data-i18n="Sell Orders">Sell Orders</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item {{ request()->is('admin/sell-orders') && !request()->is('admin/sell-orders/pending') && !request()->is('admin/sell-orders/in-process') ? 'active' : '' }}">
+                  <a href="{{ route('admin.sell-orders.index') }}" class="menu-link">
+                    <div class="text-truncate">All Orders</div>
+                  </a>
+                </li>
+                <li class="menu-item {{ request()->is('admin/sell-orders/pending') ? 'active' : '' }}">
+                  <a href="{{ route('admin.sell-orders.pending') }}" class="menu-link">
+                    <div class="text-truncate">Pending Orders</div>
+                  </a>
+                </li>
+                <li class="menu-item {{ request()->is('admin/sell-orders/in-process') ? 'active' : '' }}">
+                  <a href="{{ route('admin.sell-orders.in-process') }}" class="menu-link">
+                    <div class="text-truncate">In Process</div>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
 
             <li class="menu-item {{ request()->is('admin/profile')?'active':'' }}">
               <a

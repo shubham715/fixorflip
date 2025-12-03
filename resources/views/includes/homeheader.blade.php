@@ -1,9 +1,9 @@
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg">
   <div class="container">
-    <div class="logo">
+    <a href=" {{route('home') }}" class="logo">
    <img src="{{ asset('frontend/assets/images/fixlogo.png') }}" alt="logo">
- </div>
+ </a>
     <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navmenu"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse justify-content-end" id="navmenu">
       <ul class="navbar-nav mb-2 mb-lg-0">
